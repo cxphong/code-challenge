@@ -1,0 +1,66 @@
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+package-lock.json
+yarn.lock
+.pnpm-debug.log
+
+# Build outputs
+dist/
+build/
+out/
+tsconfig.tsbuildinfo
+
+# TypeScript cache
+*.tsbuildinfo
+
+# Env files
+.env
+.env.*.local
+.env.local
+
+# Logs
+logs/
+*.log
+*.log.*
+/tmp
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage & testing
+coverage/
+.nyc_output/
+jest-coverage/
+test-results.xml
+
+# Prisma
+prisma/migrations/
+!prisma/migrations/.keep
+prisma/dev.db
+prisma/test.db
+
+# Database (if sqlite)
+*.sqlite
+*.sqlite-journal
+
+# VSCode / IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*.swn
+*.swm
+
+# Mac & OS
+.DS_Store
+Thumbs.db
+
+# Docker
+docker-compose.override.yml
+.docker/
+*.dockerfile

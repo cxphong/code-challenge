@@ -1,0 +1,59 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String    @id @default(cuid())
+  email     String    @unique
+  password  String    // argon2 hash
+  roleId    String
+  role      Role      @relation(fields: [roleId], references: [id])
+  articles  Article[] // 1-to-many: user owns many articles
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Role {
+  id          String       @id @default(cuid())
+  name        String       @unique            // "public" | "authenticated" | "admin"
+  permissions Permission[]
+  users       User[]
+}
+
+model Permission {
+  id       String @id @default(cuid())
+  roleId   String
+  role     Role   @relation(fields: [roleId], references: [id])
+  resource String // e.g. "article"
+  action   String // "create" | "read" | "update" | "delete"
+  allowed  Boolean @default(false)
+
+  @@unique([roleId, resource, action])
+}
+
+model Article {
+  id        String   @id @default(cuid())
+  title     String
+  body      String?
+  status    String   @default("DRAFT")
+  published Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  ownerId   String
+  owner     User     @relation(fields: [ownerId], references: [id])
+
+  tags       Tag[]
+  @@index([ownerId])
+}
+
+model Tag {
+  id        String    @id @default(cuid())
+  name      String    @unique
+  articles  Article[]
+}
